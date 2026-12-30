@@ -1,0 +1,1325 @@
+{
+  "info": {
+    "_postman_id": "b836e62d-96cc-5e4a-9c16-5d867d249419",
+    "name": "Moonlay Tasks API",
+    "description": "All endpoints of the Moonlay Tasks backend, with example requests and responses.\n\n1. Import this collection and `moonlay-tasks.postman_environment.json`.\n2. Choose the **Moonlay Tasks (local)** environment.\n3. Send **Auth / Log in**. The token is stored and used by all other requests.\n\nThe requests are in an order that also works in the Collection Runner. The runner creates one task and deletes it at the end.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Log in",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const { access_token } = pm.response.json();",
+                  "pm.test(\"A token is returned\", () => pm.expect(access_token).to.be.a(\"string\").and.not.empty);",
+                  "pm.environment.set(\"token\", access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Log in with a demo user. The test script stores the token in the `token` variable, and every other request uses it.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 Logged in",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"nadia@example.com\",\n  \"password\": \"Demo12345!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"access_token\": \"<JWT access token>\",\n  \"token_type\": \"bearer\",\n  \"expires_in\": 28800\n}"
+            },
+            {
+              "name": "401 Wrong email or password",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"nadia@example.com\",\n  \"password\": \"wrong\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Email or password is incorrect\"\n}"
+            },
+            {
+              "name": "422 Invalid email",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"nadia\",\n  \"password\": \"x\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": [\n    {\n      \"type\": \"value_error\",\n      \"loc\": [\n        \"body\",\n        \"email\"\n      ],\n      \"msg\": \"value is not a valid email address: An email address must have an @-sign.\",\n      \"input\": \"nadia\",\n      \"ctx\": {\n        \"reason\": \"An email address must have an @-sign.\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Current user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"It is the user who logged in\", () => {",
+                  "  pm.expect(pm.response.json().email).to.eql(pm.environment.get(\"email\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "The user that the token belongs to."
+          },
+          "response": [
+            {
+              "name": "200 Current user",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/auth/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 2,\n  \"name\": \"Nadia Putri\",\n  \"email\": \"nadia@example.com\"\n}"
+            },
+            {
+              "name": "401 Not logged in",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/auth/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Log in to continue\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const users = pm.response.json();",
+                  "pm.test(\"Users have a name and no password\", () => {",
+                  "  pm.expect(users).to.be.an(\"array\").and.not.empty;",
+                  "  pm.expect(users[0]).to.have.all.keys(\"id\", \"name\", \"email\");",
+                  "});",
+                  "pm.environment.set(\"assignee_id\", users[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "All users, for the assignee list. The test script stores the first id in `assignee_id`."
+          },
+          "response": [
+            {
+              "name": "200 Users",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/users",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  {\n    \"id\": 5,\n    \"name\": \"Fajar Nugroho\",\n    \"email\": \"fajar@example.com\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  {\n    \"id\": 1,\n    \"name\": \"Raka Pratama\",\n    \"email\": \"raka@example.com\"\n  },\n  {\n    \"id\": 4,\n    \"name\": \"Sinta Maharani\",\n    \"email\": \"sinta@example.com\"\n  }\n]"
+            },
+            {
+              "name": "401 Not logged in",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/users",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Log in to continue\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "List tasks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"The answer is a page of tasks\", () => {",
+                  "  pm.expect(pm.response.json()).to.have.all.keys(\"items\", \"total\", \"page\", \"page_size\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks?page=1&page_size=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "login",
+                  "description": "Text in the title or description",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "todo",
+                  "description": "todo, in_progress or done",
+                  "disabled": true
+                },
+                {
+                  "key": "assignee_id",
+                  "value": "{{assignee_id}}",
+                  "description": "User id",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "deadline",
+                  "description": "deadline, title, status or created_at. Without it, open tasks come first.",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "asc",
+                  "description": "asc or desc",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "page_size",
+                  "value": "20",
+                  "description": "1 to 100"
+                }
+              ]
+            },
+            "description": "Tasks with optional search, filters, sorting and pages. Turn on the parameters you need in the **Params** tab."
+          },
+          "response": [
+            {
+              "name": "200 First page",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks?page=1&page_size=2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 4,\n      \"title\": \"Fix login redirect on refresh\",\n      \"description\": \"Refreshing a page sends a signed-in user back to login.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-29\",\n      \"is_overdue\": true,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 5,\n      \"title\": \"Add JWT login endpoint\",\n      \"description\": \"Return an access token when email and password match.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-30\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    }\n  ],\n  \"total\": 10,\n  \"page\": 1,\n  \"page_size\": 2\n}"
+            },
+            {
+              "name": "200 Search and filter",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks?q=login&status=in_progress&sort=deadline&order=asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "login"
+                    },
+                    {
+                      "key": "status",
+                      "value": "in_progress"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "deadline"
+                    },
+                    {
+                      "key": "order",
+                      "value": "asc"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 5,\n      \"title\": \"Add JWT login endpoint\",\n      \"description\": \"Return an access token when email and password match.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-30\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    }\n  ],\n  \"total\": 1,\n  \"page\": 1,\n  \"page_size\": 20\n}"
+            },
+            {
+              "name": "422 Unknown status",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks?status=blocked",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "blocked"
+                    }
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": [\n    {\n      \"type\": \"enum\",\n      \"loc\": [\n        \"query\",\n        \"status\"\n      ],\n      \"msg\": \"Input should be 'todo', 'in_progress' or 'done'\",\n      \"input\": \"blocked\",\n      \"ctx\": {\n        \"expected\": \"'todo', 'in_progress' or 'done'\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "const task = pm.response.json();",
+                  "pm.test(\"The new task is returned\", () => pm.expect(task.title).to.eql(\"Prepare the demo\"));",
+                  "pm.environment.set(\"task_id\", task.id);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A date one week from now, so the deadline is never in the past.",
+                  "const date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);",
+                  "pm.environment.set(\"deadline\", date.toISOString().slice(0, 10));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            },
+            "description": "Create a task. `title`, `deadline` and `assignee_id` are required. `status` is `todo` when it is left out. The logged-in user becomes the creator.\n\nRun **List users** first, because it sets `assignee_id`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Prepare the demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"{{deadline}}\",\n  \"assignee_id\": {{assignee_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/tasks",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Prepare the demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-06\",\n  \"assignee_id\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T16:33:04.752047+07:00\",\n  \"updated_at\": \"2026-12-30T16:33:04.752047+07:00\"\n}"
+            },
+            {
+              "name": "422 Several invalid fields",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/tasks",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \" \",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"2026-12-29\",\n  \"assignee_id\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": [\n    {\n      \"type\": \"string_too_short\",\n      \"loc\": [\n        \"body\",\n        \"title\"\n      ],\n      \"msg\": \"String should have at least 1 character\",\n      \"input\": \" \",\n      \"ctx\": {\n        \"min_length\": 1\n      }\n    },\n    {\n      \"type\": \"value_error\",\n      \"loc\": [\n        \"body\",\n        \"deadline\"\n      ],\n      \"msg\": \"Value error, Deadline cannot be in the past\",\n      \"input\": \"2026-12-29\",\n      \"ctx\": {\n        \"error\": {}\n      }\n    }\n  ]\n}"
+            },
+            {
+              "name": "422 Assignee does not exist",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/tasks",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Prepare the demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-06\",\n  \"assignee_id\": 9999\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": [\n    {\n      \"type\": \"assignee_not_found\",\n      \"loc\": [\n        \"body\",\n        \"assignee_id\"\n      ],\n      \"msg\": \"Assignee does not exist\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Read task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"It is the requested task\", () => {",
+                  "  pm.expect(pm.response.json().id).to.eql(Number(pm.environment.get(\"task_id\")));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": "One task. **Create task** sets `task_id`."
+          },
+          "response": [
+            {
+              "name": "200 Task",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks/{{task_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{task_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T16:33:04.752047+07:00\",\n  \"updated_at\": \"2026-12-30T16:33:04.752047+07:00\"\n}"
+            },
+            {
+              "name": "404 Task not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "9999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Task not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Edit task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"The title is changed\", () => {",
+                  "  pm.expect(pm.response.json().title).to.eql(\"Prepare the final demo\");",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// A date one week from now, so the deadline is never in the past.",
+                  "const date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);",
+                  "pm.environment.set(\"deadline\", date.toISOString().slice(0, 10));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": "Edit all fields of a task. A deadline in the past is accepted here, so an overdue task can still be edited.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Prepare the final demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"{{deadline}}\",\n  \"assignee_id\": {{assignee_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 Edited",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/tasks/{{task_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{task_id}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Prepare the final demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"2027-01-06\",\n  \"assignee_id\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the final demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T16:33:04.752047+07:00\",\n  \"updated_at\": \"2026-12-30T16:33:04.808937+07:00\"\n}"
+            },
+            {
+              "name": "404 Task not found",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/tasks/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "9999"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Prepare the final demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"2027-01-06\",\n  \"assignee_id\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Task not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Change status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"The task is done\", () => pm.expect(pm.response.json().status).to.eql(\"done\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}",
+                "status"
+              ]
+            },
+            "description": "Change only the status: `todo`, `in_progress` or `done`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 Status changed",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/tasks/{{task_id}}/status",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{task_id}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"done\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the final demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"done\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T16:33:04.752047+07:00\",\n  \"updated_at\": \"2026-12-30T16:33:04.837627+07:00\"\n}"
+            },
+            {
+              "name": "422 Unknown status",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/tasks/{{task_id}}/status",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{task_id}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"blocked\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": [\n    {\n      \"type\": \"enum\",\n      \"loc\": [\n        \"body\",\n        \"status\"\n      ],\n      \"msg\": \"Input should be 'todo', 'in_progress' or 'done'\",\n      \"input\": \"blocked\",\n      \"ctx\": {\n        \"expected\": \"'todo', 'in_progress' or 'done'\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": "Delete a task for good. The answer has no body."
+          },
+          "response": [
+            {
+              "name": "204 Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks/{{task_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{task_id}}"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            },
+            {
+              "name": "404 Task not found",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "9999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Task not found\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"The counts add up\", () => {",
+                  "  const { total, todo, in_progress, done } = pm.response.json().counts;",
+                  "  pm.expect(todo + in_progress + done).to.eql(total);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dashboard/summary",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dashboard",
+                "summary"
+              ]
+            },
+            "description": "Number of tasks per status, the five open tasks with the nearest deadline (overdue ones included), and the five newest tasks."
+          },
+          "response": [
+            {
+              "name": "200 Summary",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/dashboard/summary",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "summary"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"counts\": {\n    \"total\": 10,\n    \"todo\": 4,\n    \"in_progress\": 3,\n    \"done\": 3\n  },\n  \"upcoming_deadlines\": [\n    {\n      \"id\": 4,\n      \"title\": \"Fix login redirect on refresh\",\n      \"description\": \"Refreshing a page sends a signed-in user back to login.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-29\",\n      \"is_overdue\": true,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 5,\n      \"title\": \"Add JWT login endpoint\",\n      \"description\": \"Return an access token when email and password match.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-30\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 6,\n      \"title\": \"Build task table with filters\",\n      \"description\": \"Search, status filter, assignee filter and sorting.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 7,\n      \"title\": \"Export ERD to PDF\",\n      \"description\": \"Export the final diagram from dbdiagram.io.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 4,\n        \"name\": \"Sinta Maharani\",\n        \"email\": \"sinta@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 8,\n      \"title\": \"Write Postman examples for tasks\",\n      \"description\": \"One saved request and response for each endpoint.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2027-01-04\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    }\n  ],\n  \"recent_tasks\": [\n    {\n      \"id\": 10,\n      \"title\": \"Review empty and error states\",\n      \"description\": \"Check every list with no data and with a failed request.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2027-01-06\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 4,\n        \"name\": \"Sinta Maharani\",\n        \"email\": \"sinta@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 9,\n      \"title\": \"Validate deadline on task form\",\n      \"description\": \"Show the message next to the field before sending.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2027-01-05\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 8,\n      \"title\": \"Write Postman examples for tasks\",\n      \"description\": \"One saved request and response for each endpoint.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2027-01-04\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 7,\n      \"title\": \"Export ERD to PDF\",\n      \"description\": \"Export the final diagram from dbdiagram.io.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 4,\n        \"name\": \"Sinta Maharani\",\n        \"email\": \"sinta@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 6,\n      \"title\": \"Build task table with filters\",\n      \"description\": \"Search, status filter, assignee filter and sorting.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "401 Not logged in",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/dashboard/summary",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "summary"
+                  ]
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Log in to continue\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

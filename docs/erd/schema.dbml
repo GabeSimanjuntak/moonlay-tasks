@@ -1,0 +1,47 @@
+Project moonlay_tasks {
+  database_type: 'PostgreSQL'
+  Note: 'Simple Task Management App'
+}
+
+Enum task_status {
+  todo
+  in_progress
+  done
+}
+
+Table users {
+  id integer [pk, increment]
+  name varchar(100) [not null, note: 'Initials for the avatar are derived from this']
+  email varchar(255) [not null, unique, note: 'Stored in lowercase']
+  password_hash varchar(255) [not null, note: 'Never returned by the API']
+  created_at timestamptz [not null, default: `now()`]
+
+  checks {
+    `email = lower(email)` [name: 'ck_users_email_lowercase']
+  }
+}
+
+Table tasks {
+  id integer [pk, increment]
+  title varchar(200) [not null]
+  description text [not null, default: '']
+  status task_status [not null, default: 'todo']
+  deadline date [not null, note: 'Date only, read as Asia/Jakarta']
+  assignee_id integer [not null]
+  created_by integer [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+
+  checks {
+    `length(trim(title)) > 0` [name: 'ck_tasks_title_not_blank']
+  }
+
+  indexes {
+    status [name: 'ix_tasks_status']
+    deadline [name: 'ix_tasks_deadline']
+    assignee_id [name: 'ix_tasks_assignee_id']
+  }
+}
+
+Ref fk_tasks_assignee_id_users: tasks.assignee_id > users.id [delete: restrict]
+Ref fk_tasks_created_by_users: tasks.created_by > users.id [delete: restrict]
