@@ -36,7 +36,7 @@ The browser never receives the JWT. The Next.js server stores it in an `httpOnly
 src/
   app/          pages, and the two API routes that talk to the backend
   components/   ui (shadcn/ui style) and layout
-  features/     auth, dashboard, tasks, users
+  features/     assistant, auth, dashboard, tasks, users
   lib/          API client, dates, helpers
   server/       code that runs only on the server
   proxy.ts      redirects between login and the app
