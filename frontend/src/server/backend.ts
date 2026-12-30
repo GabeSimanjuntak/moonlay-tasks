@@ -6,12 +6,12 @@ export const SESSION_COOKIE = "session";
 
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 
-type BackendRequest = { method: string; body?: string; token?: string };
+type BackendRequest = { method: string; body?: string; token?: string; timeoutMs?: number };
 
-/** Send a request to FastAPI. Answers 502 when the backend cannot be reached. */
+/** Send a request to FastAPI. Answers 502 or 504 when the backend does not respond. */
 export async function callBackend(
   path: string,
-  { method, body, token }: BackendRequest,
+  { method, body, token, timeoutMs = 15_000 }: BackendRequest,
 ): Promise<Response> {
   const headers = new Headers();
   if (body !== undefined) headers.set("Content-Type", "application/json");
@@ -22,9 +22,15 @@ export async function callBackend(
       headers,
       body,
       cache: "no-store",
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.name === "TimeoutError") {
+      return Response.json(
+        { detail: "The server took too long to answer. Try again." },
+        { status: 504 },
+      );
+    }
     return Response.json(
       { detail: "The server cannot be reached. Check that the API is running." },
       { status: 502 },

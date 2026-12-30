@@ -191,7 +191,7 @@
                   }
                 }
               },
-              "status": "Unprocessable Entity",
+              "status": "Unprocessable Content",
               "code": 422,
               "_postman_previewlanguage": "json",
               "header": [
@@ -509,7 +509,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": 4,\n      \"title\": \"Fix login redirect on refresh\",\n      \"description\": \"Refreshing a page sends a signed-in user back to login.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-29\",\n      \"is_overdue\": true,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 5,\n      \"title\": \"Add JWT login endpoint\",\n      \"description\": \"Return an access token when email and password match.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-30\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    }\n  ],\n  \"total\": 10,\n  \"page\": 1,\n  \"page_size\": 2\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 4,\n      \"title\": \"Fix login redirect on refresh\",\n      \"description\": \"Refreshing a page sends a signed-in user back to login.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-29\",\n      \"is_overdue\": true,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    },\n    {\n      \"id\": 5,\n      \"title\": \"Add JWT login endpoint\",\n      \"description\": \"Return an access token when email and password match.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-30\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    }\n  ],\n  \"total\": 10,\n  \"page\": 1,\n  \"page_size\": 2\n}"
             },
             {
               "name": "200 Search and filter",
@@ -554,7 +554,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"items\": [\n    {\n      \"id\": 5,\n      \"title\": \"Add JWT login endpoint\",\n      \"description\": \"Return an access token when email and password match.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-30\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    }\n  ],\n  \"total\": 1,\n  \"page\": 1,\n  \"page_size\": 20\n}"
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 5,\n      \"title\": \"Add JWT login endpoint\",\n      \"description\": \"Return an access token when email and password match.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-30\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    }\n  ],\n  \"total\": 1,\n  \"page\": 1,\n  \"page_size\": 20\n}"
             },
             {
               "name": "422 Unknown status",
@@ -577,7 +577,7 @@
                   ]
                 }
               },
-              "status": "Unprocessable Entity",
+              "status": "Unprocessable Content",
               "code": 422,
               "_postman_previewlanguage": "json",
               "header": [
@@ -686,7 +686,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T16:33:04.752047+07:00\",\n  \"updated_at\": \"2026-12-30T16:33:04.752047+07:00\"\n}"
+              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T17:26:36.837022+07:00\",\n  \"updated_at\": \"2026-12-30T17:26:36.837022+07:00\"\n}"
             },
             {
               "name": "422 Several invalid fields",
@@ -717,7 +717,7 @@
                   }
                 }
               },
-              "status": "Unprocessable Entity",
+              "status": "Unprocessable Content",
               "code": 422,
               "_postman_previewlanguage": "json",
               "header": [
@@ -758,7 +758,7 @@
                   }
                 }
               },
-              "status": "Unprocessable Entity",
+              "status": "Unprocessable Content",
               "code": 422,
               "_postman_previewlanguage": "json",
               "header": [
@@ -830,7 +830,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T16:33:04.752047+07:00\",\n  \"updated_at\": \"2026-12-30T16:33:04.752047+07:00\"\n}"
+              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T17:26:36.837022+07:00\",\n  \"updated_at\": \"2026-12-30T17:26:36.837022+07:00\"\n}"
             },
             {
               "name": "404 Task not found",
@@ -959,7 +959,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the final demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T16:33:04.752047+07:00\",\n  \"updated_at\": \"2026-12-30T16:33:04.808937+07:00\"\n}"
+              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the final demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T17:26:36.837022+07:00\",\n  \"updated_at\": \"2026-12-30T17:26:36.886764+07:00\"\n}"
             },
             {
               "name": "404 Task not found",
@@ -1091,7 +1091,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the final demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"done\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T16:33:04.752047+07:00\",\n  \"updated_at\": \"2026-12-30T16:33:04.837627+07:00\"\n}"
+              "body": "{\n  \"id\": 11,\n  \"title\": \"Prepare the final demo\",\n  \"description\": \"Show the main features in five minutes.\",\n  \"status\": \"done\",\n  \"deadline\": \"2027-01-06\",\n  \"is_overdue\": false,\n  \"assignee\": {\n    \"id\": 3,\n    \"name\": \"Bagas Wicaksono\",\n    \"email\": \"bagas@example.com\"\n  },\n  \"created_by\": {\n    \"id\": 2,\n    \"name\": \"Nadia Putri\",\n    \"email\": \"nadia@example.com\"\n  },\n  \"created_at\": \"2026-12-30T17:26:36.837022+07:00\",\n  \"updated_at\": \"2026-12-30T17:26:36.911276+07:00\"\n}"
             },
             {
               "name": "422 Unknown status",
@@ -1124,7 +1124,7 @@
                   }
                 }
               },
-              "status": "Unprocessable Entity",
+              "status": "Unprocessable Content",
               "code": 422,
               "_postman_previewlanguage": "json",
               "header": [
@@ -1284,7 +1284,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"counts\": {\n    \"total\": 10,\n    \"todo\": 4,\n    \"in_progress\": 3,\n    \"done\": 3\n  },\n  \"upcoming_deadlines\": [\n    {\n      \"id\": 4,\n      \"title\": \"Fix login redirect on refresh\",\n      \"description\": \"Refreshing a page sends a signed-in user back to login.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-29\",\n      \"is_overdue\": true,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 5,\n      \"title\": \"Add JWT login endpoint\",\n      \"description\": \"Return an access token when email and password match.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-30\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 6,\n      \"title\": \"Build task table with filters\",\n      \"description\": \"Search, status filter, assignee filter and sorting.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 7,\n      \"title\": \"Export ERD to PDF\",\n      \"description\": \"Export the final diagram from dbdiagram.io.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 4,\n        \"name\": \"Sinta Maharani\",\n        \"email\": \"sinta@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 8,\n      \"title\": \"Write Postman examples for tasks\",\n      \"description\": \"One saved request and response for each endpoint.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2027-01-04\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    }\n  ],\n  \"recent_tasks\": [\n    {\n      \"id\": 10,\n      \"title\": \"Review empty and error states\",\n      \"description\": \"Check every list with no data and with a failed request.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2027-01-06\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 4,\n        \"name\": \"Sinta Maharani\",\n        \"email\": \"sinta@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 9,\n      \"title\": \"Validate deadline on task form\",\n      \"description\": \"Show the message next to the field before sending.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2027-01-05\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 8,\n      \"title\": \"Write Postman examples for tasks\",\n      \"description\": \"One saved request and response for each endpoint.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2027-01-04\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 7,\n      \"title\": \"Export ERD to PDF\",\n      \"description\": \"Export the final diagram from dbdiagram.io.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 4,\n        \"name\": \"Sinta Maharani\",\n        \"email\": \"sinta@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    },\n    {\n      \"id\": 6,\n      \"title\": \"Build task table with filters\",\n      \"description\": \"Search, status filter, assignee filter and sorting.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T16:33:00.400636+07:00\",\n      \"updated_at\": \"2026-12-30T16:33:00.400636+07:00\"\n    }\n  ]\n}"
+              "body": "{\n  \"counts\": {\n    \"total\": 10,\n    \"todo\": 4,\n    \"in_progress\": 3,\n    \"done\": 3\n  },\n  \"upcoming_deadlines\": [\n    {\n      \"id\": 4,\n      \"title\": \"Fix login redirect on refresh\",\n      \"description\": \"Refreshing a page sends a signed-in user back to login.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-29\",\n      \"is_overdue\": true,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    },\n    {\n      \"id\": 5,\n      \"title\": \"Add JWT login endpoint\",\n      \"description\": \"Return an access token when email and password match.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-30\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    },\n    {\n      \"id\": 6,\n      \"title\": \"Build task table with filters\",\n      \"description\": \"Search, status filter, assignee filter and sorting.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    },\n    {\n      \"id\": 7,\n      \"title\": \"Export ERD to PDF\",\n      \"description\": \"Export the final diagram from dbdiagram.io.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 4,\n        \"name\": \"Sinta Maharani\",\n        \"email\": \"sinta@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    },\n    {\n      \"id\": 8,\n      \"title\": \"Write Postman examples for tasks\",\n      \"description\": \"One saved request and response for each endpoint.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2027-01-04\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    }\n  ],\n  \"recent_tasks\": [\n    {\n      \"id\": 10,\n      \"title\": \"Review empty and error states\",\n      \"description\": \"Check every list with no data and with a failed request.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2027-01-06\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 4,\n        \"name\": \"Sinta Maharani\",\n        \"email\": \"sinta@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    },\n    {\n      \"id\": 9,\n      \"title\": \"Validate deadline on task form\",\n      \"description\": \"Show the message next to the field before sending.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2027-01-05\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 2,\n        \"name\": \"Nadia Putri\",\n        \"email\": \"nadia@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    },\n    {\n      \"id\": 8,\n      \"title\": \"Write Postman examples for tasks\",\n      \"description\": \"One saved request and response for each endpoint.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2027-01-04\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    },\n    {\n      \"id\": 7,\n      \"title\": \"Export ERD to PDF\",\n      \"description\": \"Export the final diagram from dbdiagram.io.\",\n      \"status\": \"todo\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 4,\n        \"name\": \"Sinta Maharani\",\n        \"email\": \"sinta@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    },\n    {\n      \"id\": 6,\n      \"title\": \"Build task table with filters\",\n      \"description\": \"Search, status filter, assignee filter and sorting.\",\n      \"status\": \"in_progress\",\n      \"deadline\": \"2026-12-31\",\n      \"is_overdue\": false,\n      \"assignee\": {\n        \"id\": 3,\n        \"name\": \"Bagas Wicaksono\",\n        \"email\": \"bagas@example.com\"\n      },\n      \"created_by\": {\n        \"id\": 1,\n        \"name\": \"Raka Pratama\",\n        \"email\": \"raka@example.com\"\n      },\n      \"created_at\": \"2026-12-30T17:26:33.115170+07:00\",\n      \"updated_at\": \"2026-12-30T17:26:33.115170+07:00\"\n    }\n  ]\n}"
             },
             {
               "name": "401 Not logged in",
@@ -1316,6 +1316,182 @@
               ],
               "cookie": [],
               "body": "{\n  \"detail\": \"Log in to continue\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Assistant",
+      "item": [
+        {
+          "name": "Ask a question",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const isSetUp = pm.response.code !== 503;",
+                  "pm.test(\"Status is 200, or 503 without a Gemini key\", () => pm.expect(pm.response.code).to.be.oneOf([200, 503]));",
+                  "if (isSetUp) {",
+                  "  pm.test(\"There is an answer\", () => pm.expect(pm.response.json().answer).to.be.a(\"string\").and.not.empty);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/chat",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "chat"
+              ]
+            },
+            "description": "Ask a question about tasks. Gemini chooses a query, the backend runs it on the database, and Gemini writes the answer from the result. The wording can differ each time.\n\n`history` holds earlier messages, oldest first: `{\"role\": \"user\" or \"assistant\", \"text\": \"...\"}`.\n\nThis needs `GEMINI_API_KEY` in `backend/.env`. Without it, the answer is 503.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Berapa jumlah task yang sudah selesai?\",\n  \"history\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 Answer",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/chat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "chat"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": \"Berapa jumlah task yang sudah selesai?\",\n  \"history\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"answer\": \"Ada 3 task yang sudah selesai.\",\n  \"tasks\": []\n}"
+            },
+            {
+              "name": "422 Empty question",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/chat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "chat"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": \" \"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": [\n    {\n      \"type\": \"string_too_short\",\n      \"loc\": [\n        \"body\",\n        \"message\"\n      ],\n      \"msg\": \"String should have at least 1 character\",\n      \"input\": \" \",\n      \"ctx\": {\n        \"min_length\": 1\n      }\n    }\n  ]\n}"
+            },
+            {
+              "name": "503 No Gemini key",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/chat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "chat"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": \"Berapa jumlah task yang sudah selesai?\",\n  \"history\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"The assistant is not set up. Add GEMINI_API_KEY to backend/.env.\"\n}"
             }
           ]
         }

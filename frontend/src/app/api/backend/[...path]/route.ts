@@ -3,7 +3,10 @@ import { type NextRequest, NextResponse } from "next/server";
 import { callBackend, SESSION_COOKIE } from "@/server/backend";
 
 // Login is left out on purpose: its response holds the token, which must not reach the browser.
-const ALLOWED_PATHS = /^(auth\/me|users|tasks(\/\d+(\/status)?)?|dashboard\/summary)$/;
+const ALLOWED_PATHS = /^(auth\/me|users|tasks(\/\d+(\/status)?)?|dashboard\/summary|chat)$/;
+
+// The assistant waits for a language model, which can take longer than a query.
+const CHAT_TIMEOUT_MS = 60_000;
 
 /** Forward a request from the browser to FastAPI and add the access token. */
 async function forward(request: NextRequest, context: RouteContext<"/api/backend/[...path]">) {
@@ -22,6 +25,7 @@ async function forward(request: NextRequest, context: RouteContext<"/api/backend
     method: request.method,
     body: hasBody ? await request.text() : undefined,
     token,
+    timeoutMs: path === "chat" ? CHAT_TIMEOUT_MS : undefined,
   });
 
   const result = new NextResponse(response.status === 204 ? null : await response.text(), {

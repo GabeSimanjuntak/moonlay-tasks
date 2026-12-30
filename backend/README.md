@@ -78,6 +78,7 @@ All paths start with `/api/v1`. Everything except login needs `Authorization: Be
 | PATCH | `/tasks/{id}/status` | Change only the status |
 | DELETE | `/tasks/{id}` | Delete a task |
 | GET | `/dashboard/summary` | Counts, upcoming deadlines and recent tasks |
+| POST | `/chat` | Ask the assistant a question about tasks (needs `GEMINI_API_KEY`) |
 
 ## Structure
 
